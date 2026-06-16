@@ -1,0 +1,124 @@
+[2026-06-12T10:12:12.855+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-12T10:12:13.111+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: oracle_to_iceberg.run_spark_etl manual__2026-06-12T10:12:10.255443+00:00 [queued]>
+[2026-06-12T10:12:13.131+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: oracle_to_iceberg.run_spark_etl manual__2026-06-12T10:12:10.255443+00:00 [queued]>
+[2026-06-12T10:12:13.132+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-06-12T10:12:13.161+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): run_spark_etl> on 2026-06-12 10:12:10.255443+00:00
+[2026-06-12T10:12:13.170+0000] {standard_task_runner.py:64} INFO - Started process 904 to run task
+[2026-06-12T10:12:13.176+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'oracle_to_iceberg', 'run_spark_etl', 'manual__2026-06-12T10:12:10.255443+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/oracle_to_iceberg_dag.py', '--cfg-path', '/tmp/tmpvc7fc2zx']
+[2026-06-12T10:12:13.180+0000] {standard_task_runner.py:91} INFO - Job 3: Subtask run_spark_etl
+[2026-06-12T10:12:13.265+0000] {task_command.py:426} INFO - Running <TaskInstance: oracle_to_iceberg.run_spark_etl manual__2026-06-12T10:12:10.255443+00:00 [running]> on host 114e21315195
+[2026-06-12T10:12:15.271+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='oracle_to_iceberg' AIRFLOW_CTX_TASK_ID='run_spark_etl' AIRFLOW_CTX_EXECUTION_DATE='2026-06-12T10:12:10.255443+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-12T10:12:10.255443+00:00'
+[2026-06-12T10:12:15.272+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-12T10:12:15.312+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-06-12T10:12:15.314+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', '\n        docker exec spark-master /spark/bin/spark-submit --master spark://spark-master:7077 /opt/spark/jobs/oracle_to_iceberg.py\n        ']
+[2026-06-12T10:12:15.332+0000] {subprocess.py:86} INFO - Output:
+[2026-06-12T10:12:19.045+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO SparkContext: Running Spark version 3.3.0
+[2026-06-12T10:12:19.126+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-06-12T10:12:19.218+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO ResourceUtils: ==============================================================
+[2026-06-12T10:12:19.219+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-06-12T10:12:19.220+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO ResourceUtils: ==============================================================
+[2026-06-12T10:12:19.220+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO SparkContext: Submitted application: oracle-to-iceberg
+[2026-06-12T10:12:19.249+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-06-12T10:12:19.266+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO ResourceProfile: Limiting resource is cpu
+[2026-06-12T10:12:19.266+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-06-12T10:12:19.333+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO SecurityManager: Changing view acls to: root
+[2026-06-12T10:12:19.334+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO SecurityManager: Changing modify acls to: root
+[2026-06-12T10:12:19.335+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO SecurityManager: Changing view acls groups to:
+[2026-06-12T10:12:19.335+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO SecurityManager: Changing modify acls groups to:
+[2026-06-12T10:12:19.336+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users  with view permissions: Set(root); groups with view permissions: Set(); users  with modify permissions: Set(root); groups with modify permissions: Set()
+[2026-06-12T10:12:19.682+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO Utils: Successfully started service 'sparkDriver' on port 36209.
+[2026-06-12T10:12:19.717+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO SparkEnv: Registering MapOutputTracker
+[2026-06-12T10:12:19.765+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO SparkEnv: Registering BlockManagerMaster
+[2026-06-12T10:12:19.839+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-06-12T10:12:19.839+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-06-12T10:12:19.846+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-06-12T10:12:19.875+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-33a22d62-c828-4a61-862a-b9703cc46d4b
+[2026-06-12T10:12:19.900+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO MemoryStore: MemoryStore started with capacity 366.3 MiB
+[2026-06-12T10:12:19.925+0000] {subprocess.py:93} INFO - 26/06/12 10:12:19 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-06-12T10:12:20.229+0000] {subprocess.py:93} INFO - 26/06/12 10:12:20 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+[2026-06-12T10:12:20.394+0000] {subprocess.py:93} INFO - 26/06/12 10:12:20 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+[2026-06-12T10:12:20.470+0000] {subprocess.py:93} INFO - 26/06/12 10:12:20 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.3:7077 after 48 ms (0 ms spent in bootstraps)
+[2026-06-12T10:12:20.588+0000] {subprocess.py:93} INFO - 26/06/12 10:12:20 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20260612101220-0002
+[2026-06-12T10:12:20.592+0000] {subprocess.py:93} INFO - 26/06/12 10:12:20 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20260612101220-0002/0 on worker-20260612095634-172.18.0.7-44597 (172.18.0.7:44597) with 12 core(s)
+[2026-06-12T10:12:20.594+0000] {subprocess.py:93} INFO - 26/06/12 10:12:20 INFO StandaloneSchedulerBackend: Granted executor ID app-20260612101220-0002/0 on hostPort 172.18.0.7:44597 with 12 core(s), 1024.0 MiB RAM
+[2026-06-12T10:12:20.602+0000] {subprocess.py:93} INFO - 26/06/12 10:12:20 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 38105.
+[2026-06-12T10:12:20.603+0000] {subprocess.py:93} INFO - 26/06/12 10:12:20 INFO NettyBlockTransferService: Server created on c13cf775c3af:38105
+[2026-06-12T10:12:20.607+0000] {subprocess.py:93} INFO - 26/06/12 10:12:20 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+[2026-06-12T10:12:20.620+0000] {subprocess.py:93} INFO - 26/06/12 10:12:20 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, c13cf775c3af, 38105, None)
+[2026-06-12T10:12:20.629+0000] {subprocess.py:93} INFO - 26/06/12 10:12:20 INFO BlockManagerMasterEndpoint: Registering block manager c13cf775c3af:38105 with 366.3 MiB RAM, BlockManagerId(driver, c13cf775c3af, 38105, None)
+[2026-06-12T10:12:20.634+0000] {subprocess.py:93} INFO - 26/06/12 10:12:20 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, c13cf775c3af, 38105, None)
+[2026-06-12T10:12:20.641+0000] {subprocess.py:93} INFO - 26/06/12 10:12:20 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, c13cf775c3af, 38105, None)
+[2026-06-12T10:12:20.655+0000] {subprocess.py:93} INFO - 26/06/12 10:12:20 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20260612101220-0002/0 is now RUNNING
+[2026-06-12T10:12:21.038+0000] {subprocess.py:93} INFO - 26/06/12 10:12:21 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+[2026-06-12T10:12:21.402+0000] {subprocess.py:93} INFO - 26/06/12 10:12:21 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+[2026-06-12T10:12:21.416+0000] {subprocess.py:93} INFO - 26/06/12 10:12:21 INFO SharedState: Warehouse path is 'file:/spark-warehouse'.
+[2026-06-12T10:12:24.633+0000] {subprocess.py:93} INFO - 26/06/12 10:12:24 INFO CoarseGrainedSchedulerBackend$DriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.18.0.7:55688) with ID 0,  ResourceProfileId 0
+[2026-06-12T10:12:24.756+0000] {subprocess.py:93} INFO - 26/06/12 10:12:24 INFO BlockManagerMasterEndpoint: Registering block manager 172.18.0.7:42991 with 366.3 MiB RAM, BlockManagerId(0, 172.18.0.7, 42991, None)
+[2026-06-12T10:12:27.447+0000] {subprocess.py:93} INFO - 26/06/12 10:12:27 INFO HiveConf: Found configuration file null
+[2026-06-12T10:12:27.667+0000] {subprocess.py:93} INFO - 26/06/12 10:12:27 INFO metastore: Trying to connect to metastore with URI thrift://hive-metastore:9083
+[2026-06-12T10:12:27.694+0000] {subprocess.py:93} INFO - 26/06/12 10:12:27 INFO metastore: Opened a connection to metastore, current connections: 1
+[2026-06-12T10:12:27.726+0000] {subprocess.py:93} INFO - 26/06/12 10:12:27 INFO metastore: Connected to metastore.
+[2026-06-12T10:12:28.153+0000] {subprocess.py:93} INFO - 26/06/12 10:12:28 INFO BaseMetastoreCatalog: Table properties set at catalog level through catalog properties: {}
+[2026-06-12T10:12:28.155+0000] {subprocess.py:93} INFO - 26/06/12 10:12:28 INFO BaseMetastoreCatalog: Table properties enforced at catalog level through catalog properties: {}
+[2026-06-12T10:12:28.991+0000] {subprocess.py:93} INFO - 26/06/12 10:12:28 INFO CodeGenerator: Code generated in 270.756085 ms
+[2026-06-12T10:12:29.516+0000] {subprocess.py:93} INFO - 26/06/12 10:12:29 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 32.0 KiB, free 366.3 MiB)
+[2026-06-12T10:12:29.631+0000] {subprocess.py:93} INFO - 26/06/12 10:12:29 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 28.8 KiB, free 366.2 MiB)
+[2026-06-12T10:12:29.637+0000] {subprocess.py:93} INFO - 26/06/12 10:12:29 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on c13cf775c3af:38105 (size: 28.8 KiB, free: 366.3 MiB)
+[2026-06-12T10:12:29.643+0000] {subprocess.py:93} INFO - 26/06/12 10:12:29 INFO SparkContext: Created broadcast 0 from broadcast at SparkWrite.java:177
+[2026-06-12T10:12:29.647+0000] {subprocess.py:93} INFO - 26/06/12 10:12:29 INFO AtomicReplaceTableAsSelectExec: Start processing data source write support: IcebergBatchWrite(table=raw.orders, format=PARQUET). The input RDD has 1 partitions.
+[2026-06-12T10:12:29.677+0000] {subprocess.py:93} INFO - 26/06/12 10:12:29 INFO SparkContext: Starting job: createOrReplace at NativeMethodAccessorImpl.java:0
+[2026-06-12T10:12:29.697+0000] {subprocess.py:93} INFO - 26/06/12 10:12:29 INFO DAGScheduler: Got job 0 (createOrReplace at NativeMethodAccessorImpl.java:0) with 1 output partitions
+[2026-06-12T10:12:29.698+0000] {subprocess.py:93} INFO - 26/06/12 10:12:29 INFO DAGScheduler: Final stage: ResultStage 0 (createOrReplace at NativeMethodAccessorImpl.java:0)
+[2026-06-12T10:12:29.698+0000] {subprocess.py:93} INFO - 26/06/12 10:12:29 INFO DAGScheduler: Parents of final stage: List()
+[2026-06-12T10:12:29.700+0000] {subprocess.py:93} INFO - 26/06/12 10:12:29 INFO DAGScheduler: Missing parents: List()
+[2026-06-12T10:12:29.706+0000] {subprocess.py:93} INFO - 26/06/12 10:12:29 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[1] at createOrReplace at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-06-12T10:12:29.791+0000] {subprocess.py:93} INFO - 26/06/12 10:12:29 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 13.3 KiB, free 366.2 MiB)
+[2026-06-12T10:12:29.796+0000] {subprocess.py:93} INFO - 26/06/12 10:12:29 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 6.9 KiB, free 366.2 MiB)
+[2026-06-12T10:12:29.800+0000] {subprocess.py:93} INFO - 26/06/12 10:12:29 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on c13cf775c3af:38105 (size: 6.9 KiB, free: 366.3 MiB)
+[2026-06-12T10:12:29.801+0000] {subprocess.py:93} INFO - 26/06/12 10:12:29 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1513
+[2026-06-12T10:12:29.822+0000] {subprocess.py:93} INFO - 26/06/12 10:12:29 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 0 (MapPartitionsRDD[1] at createOrReplace at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+[2026-06-12T10:12:29.824+0000] {subprocess.py:93} INFO - 26/06/12 10:12:29 INFO TaskSchedulerImpl: Adding task set 0.0 with 1 tasks resource profile 0
+[2026-06-12T10:12:29.875+0000] {subprocess.py:93} INFO - 26/06/12 10:12:29 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (172.18.0.7, executor 0, partition 0, PROCESS_LOCAL, 4303 bytes) taskResourceAssignments Map()
+[2026-06-12T10:12:30.178+0000] {subprocess.py:93} INFO - 26/06/12 10:12:30 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on 172.18.0.7:42991 (size: 6.9 KiB, free: 366.3 MiB)
+[2026-06-12T10:12:32.517+0000] {subprocess.py:93} INFO - 26/06/12 10:12:32 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on 172.18.0.7:42991 (size: 28.8 KiB, free: 366.3 MiB)
+[2026-06-12T10:12:36.498+0000] {subprocess.py:93} INFO - 26/06/12 10:12:36 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 6632 ms on 172.18.0.7 (executor 0) (1/1)
+[2026-06-12T10:12:36.501+0000] {subprocess.py:93} INFO - 26/06/12 10:12:36 INFO TaskSchedulerImpl: Removed TaskSet 0.0, whose tasks have all completed, from pool
+[2026-06-12T10:12:36.511+0000] {subprocess.py:93} INFO - 26/06/12 10:12:36 INFO DAGScheduler: ResultStage 0 (createOrReplace at NativeMethodAccessorImpl.java:0) finished in 6.787 s
+[2026-06-12T10:12:36.515+0000] {subprocess.py:93} INFO - 26/06/12 10:12:36 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-06-12T10:12:36.516+0000] {subprocess.py:93} INFO - 26/06/12 10:12:36 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+[2026-06-12T10:12:36.519+0000] {subprocess.py:93} INFO - 26/06/12 10:12:36 INFO DAGScheduler: Job 0 finished: createOrReplace at NativeMethodAccessorImpl.java:0, took 6.841894 s
+[2026-06-12T10:12:36.522+0000] {subprocess.py:93} INFO - 26/06/12 10:12:36 INFO AtomicReplaceTableAsSelectExec: Data source write support IcebergBatchWrite(table=raw.orders, format=PARQUET) is committing.
+[2026-06-12T10:12:36.557+0000] {subprocess.py:93} INFO - 26/06/12 10:12:36 INFO SparkWrite: Committing append with 1 new data files to table raw.orders
+[2026-06-12T10:12:36.796+0000] {subprocess.py:93} INFO - 26/06/12 10:12:36 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[2026-06-12T10:12:36.820+0000] {subprocess.py:93} INFO - 26/06/12 10:12:36 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+[2026-06-12T10:12:36.821+0000] {subprocess.py:93} INFO - 26/06/12 10:12:36 INFO MetricsSystemImpl: s3a-file-system metrics system started
+[2026-06-12T10:12:37.846+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO BlockManagerInfo: Removed broadcast_1_piece0 on c13cf775c3af:38105 in memory (size: 6.9 KiB, free: 366.3 MiB)
+[2026-06-12T10:12:37.850+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO BlockManagerInfo: Removed broadcast_1_piece0 on 172.18.0.7:42991 in memory (size: 6.9 KiB, free: 366.3 MiB)
+[2026-06-12T10:12:36.775+0000] {subprocess.py:93} INFO - 26/06/12 10:12:36 INFO SnapshotProducer: Committed snapshot 1596732827519092862 (MergeAppend)
+[2026-06-12T10:12:36.945+0000] {subprocess.py:93} INFO - 26/06/12 10:12:36 INFO LoggingMetricsReporter: Received metrics report: CommitReport{tableName=raw.orders, snapshotId=1596732827519092862, sequenceNumber=0, operation=append, commitMetrics=CommitMetricsResult{totalDuration=TimerResult{timeUnit=NANOSECONDS, totalDuration=PT2.499440304S, count=1}, attempts=CounterResult{unit=COUNT, value=1}, addedDataFiles=CounterResult{unit=COUNT, value=1}, removedDataFiles=null, totalDataFiles=CounterResult{unit=COUNT, value=1}, addedDeleteFiles=null, addedEqualityDeleteFiles=null, addedPositionalDeleteFiles=null, removedDeleteFiles=null, removedEqualityDeleteFiles=null, removedPositionalDeleteFiles=null, totalDeleteFiles=CounterResult{unit=COUNT, value=0}, addedRecords=CounterResult{unit=COUNT, value=3}, removedRecords=null, totalRecords=CounterResult{unit=COUNT, value=3}, addedFilesSizeInBytes=CounterResult{unit=BYTES, value=1461}, removedFilesSizeInBytes=null, totalFilesSizeInBytes=CounterResult{unit=BYTES, value=1461}, addedPositionalDeletes=null, removedPositionalDeletes=null, totalPositionalDeletes=CounterResult{unit=COUNT, value=0}, addedEqualityDeletes=null, removedEqualityDeletes=null, totalEqualityDeletes=CounterResult{unit=COUNT, value=0}}, metadata={engine-version=3.3.0, app-id=app-20260612101220-0002, engine-name=spark, iceberg-version=Apache Iceberg 1.3.1 (commit 62c34711c3f22e520db65c51255512f6cfe622c4)}}
+[2026-06-12T10:12:36.948+0000] {subprocess.py:93} INFO - 26/06/12 10:12:36 INFO SparkWrite: Committed in 388 ms
+[2026-06-12T10:12:36.949+0000] {subprocess.py:93} INFO - 26/06/12 10:12:36 INFO AtomicReplaceTableAsSelectExec: Data source write support IcebergBatchWrite(table=raw.orders, format=PARQUET) committed.
+[2026-06-12T10:12:37.317+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO HiveTableOperations: Committed to table lakehouse.raw.orders with the new metadata location s3a://warehouse/raw.db/orders/metadata/00000-9c9115b5-7bb3-4716-a9a0-a35992f1355d.metadata.json
+[2026-06-12T10:12:37.317+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO BaseMetastoreTableOperations: Successfully committed to table lakehouse.raw.orders in 365 ms
+[2026-06-12T10:12:37.337+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO SparkUI: Stopped Spark web UI at http://c13cf775c3af:4040
+[2026-06-12T10:12:37.341+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO StandaloneSchedulerBackend: Shutting down all executors
+[2026-06-12T10:12:37.342+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO CoarseGrainedSchedulerBackend$DriverEndpoint: Asking each executor to shut down
+[2026-06-12T10:12:37.370+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+[2026-06-12T10:12:37.391+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO MemoryStore: MemoryStore cleared
+[2026-06-12T10:12:37.392+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO BlockManager: BlockManager stopped
+[2026-06-12T10:12:37.399+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO BlockManagerMaster: BlockManagerMaster stopped
+[2026-06-12T10:12:37.407+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+[2026-06-12T10:12:37.419+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO SparkContext: Successfully stopped SparkContext
+[2026-06-12T10:12:37.503+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO ShutdownHookManager: Shutdown hook called
+[2026-06-12T10:12:37.504+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO ShutdownHookManager: Deleting directory /tmp/spark-2b4a8af8-62b2-4df6-8518-8d9ae11c3b54
+[2026-06-12T10:12:37.510+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO ShutdownHookManager: Deleting directory /tmp/spark-361768bf-19ce-4f6f-a6a5-6a4ac575b3e9/pyspark-1cf600b1-1fd3-4f31-a521-1bfd68c6a449
+[2026-06-12T10:12:37.516+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO ShutdownHookManager: Deleting directory /tmp/spark-361768bf-19ce-4f6f-a6a5-6a4ac575b3e9
+[2026-06-12T10:12:37.526+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO MetricsSystemImpl: Stopping s3a-file-system metrics system...
+[2026-06-12T10:12:37.528+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO MetricsSystemImpl: s3a-file-system metrics system stopped.
+[2026-06-12T10:12:37.529+0000] {subprocess.py:93} INFO - 26/06/12 10:12:37 INFO MetricsSystemImpl: s3a-file-system metrics system shutdown complete.
+[2026-06-12T10:12:37.756+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-06-12T10:12:37.757+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-12T10:12:37.785+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=oracle_to_iceberg, task_id=run_spark_etl, run_id=manual__2026-06-12T10:12:10.255443+00:00, execution_date=20260612T101210, start_date=20260612T101213, end_date=20260612T101237
+[2026-06-12T10:12:37.857+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2026-06-12T10:12:37.875+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-12T10:12:37.877+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
